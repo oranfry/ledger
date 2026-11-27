@@ -207,10 +207,10 @@ foreach ($fields as $field) {
             $alias = $fs->alias;
 
             foreach ($summaries as $summary) {
-                $summary->$alias = null;
-
                 if (isset($summary->$alias) && $denom = count($summary->$alias)) {
                     $summary->$alias = bcdiv(array_sum($summary->$alias), $denom, $field->dp ?? 0);
+                } else {
+                    $summary->$alias = null;
                 }
             }
         }
