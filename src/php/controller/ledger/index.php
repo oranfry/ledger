@@ -207,7 +207,11 @@ foreach ($fields as $field) {
             $alias = $fs->alias;
 
             foreach ($summaries as $summary) {
-                $summary->$alias = bcdiv(array_sum($summary->$alias), count($summary->$alias), $field->dp ?? 0);
+                $summary->$alias = null;
+
+                if ($denom = count($summary->$alias)) {
+                    $summary->$alias = bcdiv(array_sum($summary->$alias), $denom, $field->dp ?? 0);
+                }
             }
         }
     }
